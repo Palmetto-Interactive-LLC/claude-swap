@@ -1,8 +1,10 @@
 name: Publish to PyPI
 
+# Manual dispatch only (no automatic GitHub-hosted ubuntu-latest runs).
 on:
-  release:
-    types: [published]
+  workflow_dispatch: {}
+
+permissions: {}
 
 jobs:
   publish:
