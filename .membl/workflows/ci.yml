@@ -36,7 +36,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Run pytest
-        run: uv sync --locked && uv run pytest
+        run: |
+          set -euo pipefail
+          if ! command -v uv >/dev/null 2>&1; then
+            curl -LsSf https://astral.sh/uv/install.sh | sh
+            export PATH="$HOME/.local/bin:$PATH"
+          fi
+          uv sync --locked && uv run pytest
 
   # Required check name: CI / ci (gate aggregates base-checks; no soft skip).
   ci:
