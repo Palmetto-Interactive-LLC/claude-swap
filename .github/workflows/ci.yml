@@ -1,10 +1,13 @@
 name: CI
 
+# Linux pytest CI runs natively on Membl via .membl/workflows/ci.yml.
+# GitHub-hosted triggers are disabled (workflow_dispatch only) to prevent
+# unintended GitHub-hosted runs; Windows and macOS legs remain manual-only
+# (OS incompatible with Linux Membl runners).
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch: {}
+
+permissions: {}
 
 jobs:
   test:
